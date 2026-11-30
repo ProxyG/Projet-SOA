@@ -1,0 +1,16 @@
+[project]
+name = "formation-service"
+version = "1.0.0"
+description = "Microservice Formation de l'ingénieur de demain (plateforme SOA)"
+requires-python = ">=3.12"
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using .httpx. with .starlette.testclient. is deprecated"]

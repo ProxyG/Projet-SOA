@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formation Service</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Formation Service</h1>
+    <p class="muted">La formation de l'ingénieur de demain, plateforme SOA</p>
+  </div>
+  <div class="header-right">
+    <span id="health" class="badge">...</span>
+    <a href="/docs" target="_blank">Swagger</a>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="catalogue" class="active">UC1 Catalogue</button>
+  <button data-tab="parcours">UC2 Parcours</button>
+  <button data-tab="sessions">UC3 Sessions</button>
+  <button data-tab="inscriptions">UC4 Inscriptions</button>
+  <button data-tab="progression">UC5 Progression</button>
+  <button data-tab="certification">UC6 Certification</button>
+  <button data-tab="stats">UC8 Statistiques</button>
+</nav>
+
+<main>
+  <!-- UC1 -->
+  <section id="catalogue" class="tab active">
+    <div class="toolbar">
+      <input id="c-q" placeholder="Rechercher (titre, description)">
+      <input id="c-skill" placeholder="Compétence">
+      <select id="c-domain"><option value="">Tous domaines</option></select>
+      <select id="c-level"><option value="">Tous niveaux</option></select>
+      <button id="c-search">Filtrer</button>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Formations</h2><div id="c-list"></div></div>
+      <div>
+        <div class="card"><h2>Détail</h2><div id="c-detail" class="muted">Cliquez sur une formation.</div></div>
+        <details class="card"><summary>Créer une formation</summary>
+          <form id="c-form" class="form">
+            <input name="code" placeholder="Code (ex. IA-RL-301)" required>
+            <input name="title" placeholder="Titre" required>
+            <textarea name="description" placeholder="Description"></textarea>
+            <select name="domain" class="sel-domain"></select>
+            <select name="level" class="sel-level"></select>
+            <select name="modality" class="sel-modality"></select>
+            <input name="duration_hours" type="number" min="1" placeholder="Durée (heures)" required>
+            <input name="skills" placeholder="Compétences, séparées par des virgules">
+            <textarea name="modules" placeholder="Modules, un par ligne"></textarea>
+            <input name="prerequisites" placeholder="Prérequis : identifiants séparés par des virgules">
+            <button>Créer</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- UC2 -->
+  <section id="parcours" class="tab">
+    <div class="grid2">
+      <div class="card"><h2>Parcours</h2><div id="p-list"></div></div>
+      <div>
+        <div class="card"><h2>Progression dans un parcours</h2>
+          <form id="p-progress-form" class="form inline">
+            <select name="path" id="p-select"></select>
+            <input name="engineer" placeholder="Ingénieur" value="ING-001" required>
+            <button>Voir</button>
+          </form>
+          <div id="p-progress"></div>
+        </div>
+        <details class="card"><summary>Créer un parcours</summary>
+          <form id="p-form" class="form">
+            <input name="title" placeholder="Titre" required>
+            <input name="target_role" placeholder="Métier cible" required>
+            <textarea name="description" placeholder="Description"></textarea>
+            <input name="course_ids" placeholder="Formations dans l'ordre : identifiants séparés par des virgules" required>
+            <button>Créer</button>
+          </form>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- UC3 -->
+  <section id="sessions" class="tab">
+    <div class="toolbar">
+      <label><input type="checkbox" id="s-upcoming"> À venir uniquement</label>
+    </div>
+    <div class="card"><h2>Sessions</h2><div id="s-list"></div></div>
+    <details class="card"><summary>Planifier une session</summary>
+      <form id="s-form" class="form">
+        <select name="course_id" class="sel-course"></select>
+        <label>Début <input name="start_date" type="date" required></label>
+        <label>Fin <input name="end_date" type="date" required></label>
+        <input name="trainer" placeholder="Formateur" required>
+        <input name="location" placeholder="Lieu" value="En ligne">
+        <input name="capacity" type="number" min="1" placeholder="Capacité" required>
+        <button>Planifier</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- UC4 -->
+  <section id="inscriptions" class="tab">
+    <div class="grid2">
+      <div class="card"><h2>Nouvelle inscription (saga)</h2>
+        <form id="e-form" class="form">
+          <input name="engineer_id" placeholder="Ingénieur" value="ING-002" required>
+          <select name="session_id" class="sel-session"></select>
+          <button>Inscrire</button>
+        </form>
+        <p class="muted small">Ingénieurs connus du service profil simulé : ING-001 à ING-005.
+          Essayez ING-999 pour voir les compensations.</p>
+        <div id="e-result"></div>
+      </div>
+      <div class="card"><h2>Trace de la saga</h2><div id="e-saga" class="muted">Cliquez sur « Saga » dans la liste.</div></div>
+    </div>
+    <div class="card">
+      <h2>Inscriptions</h2>
+      <div class="toolbar">
+        <input id="e-f-engineer" placeholder="Ingénieur">
+        <select id="e-f-status"><option value="">Tous statuts</option></select>
+        <button id="e-search">Filtrer</button>
+      </div>
+      <div id="e-list"></div>
+    </div>
+  </section>
+
+  <!-- UC5 -->
+  <section id="progression" class="tab">
+    <div class="card">
+      <form id="g-form" class="form inline">
+        <input name="engineer" placeholder="Ingénieur" value="ING-001" required>
+        <button>Afficher la progression</button>
+      </form>
+    </div>
+    <div id="g-list"></div>
+  </section>
+
+  <!-- UC6 -->
+  <section id="certification" class="tab">
+    <div class="grid2">
+      <div>
+        <div class="card"><h2>Passer une évaluation</h2>
+          <form id="a-load" class="form inline">
+            <input name="enrollment" type="number" min="1" placeholder="N° d'inscription" required>
+            <button>Charger le QCM</button>
+          </form>
+          <div id="a-quiz"></div>
+          <div id="a-result"></div>
+          <div id="a-attempts"></div>
+        </div>
+        <div class="card"><h2>Vérifier un certificat</h2>
+          <form id="v-form" class="form inline">
+            <input name="code" placeholder="CERT-..." required>
+            <button>Vérifier</button>
+          </form>
+          <div id="v-result"></div>
+        </div>
+        <div class="card"><h2>Certificats d'un ingénieur</h2>
+          <form id="ec-form" class="form inline">
+            <input name="engineer" placeholder="Ingénieur" value="ING-001" required>
+            <button>Lister</button>
+          </form>
+          <div id="ec-list"></div>
+        </div>
+      </div>
+      <div class="card"><h2>Définir le QCM d'une formation</h2>
+        <form id="q-form" class="form">
+          <select name="course_id" class="sel-course"></select>
+          <button type="button" id="q-load">Voir le QCM actuel</button>
+          <label>Score minimal (%) <input name="passing_score" type="number" min="0" max="100" value="70"></label>
+          <label>Tentatives maximum <input name="max_attempts" type="number" min="1" max="10" value="3"></label>
+          <textarea name="questions" rows="10" placeholder="Une question par bloc, séparés par une ligne vide :
+Question ?
+*Bonne réponse
+Autre choix
+Autre choix"></textarea>
+          <p class="muted small">Préfixez la bonne réponse par une étoile (*).</p>
+          <div class="row">
+            <button>Enregistrer le QCM</button>
+            <button type="button" id="q-delete" class="danger">Supprimer le QCM</button>
+          </div>
+        </form>
+        <div id="q-current"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UC8 -->
+  <section id="stats" class="tab">
+    <div id="st-overview" class="tiles"></div>
+    <div class="grid2">
+      <div class="card"><h2>Formations les plus suivies</h2><div id="st-top"></div></div>
+      <div class="card"><h2>Compétences les plus demandées</h2><div id="st-skills"></div></div>
+      <div class="card"><h2>Taux de réussite</h2><div id="st-pass"></div></div>
+      <div class="card"><h2>Remplissage des sessions à venir</h2><div id="st-fill"></div></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
